@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                StudyFlow
+            </div>
+
+            <div class="header-info">
+                <span id="currentDate"></span>
+                <span class="student-badge">Student Workspace</span>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="welcome">
+                <div>
+                    <p class="subtitle">YOUR PERSONAL STUDY SPACE</p>
+                    <h1>გამარჯობა! 👋</h1>
+                    <p class="welcome-text">
+                        დაგეგმე შენი დღე და მიაღწიე მეტს.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">📚</div>
+            </section>
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <span class="stat-icon purple">📋</span>
+                    <p>სულ დავალებები</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon green">✓</span>
+                    <p>შესრულებული</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon orange">⏳</span>
+                    <p>შესასრულებელი</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+            </section>
+
+            <!-- ADD TASK -->
+
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="subtitle">TASK MANAGEMENT</p>
+                        <h2>ახალი დავალება</h2>
+                    </div>
+
+                    <span class="heading-icon">✎</span>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+                        <label for="taskTitle">
+                            დავალების სახელი
+                        </label>
+
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="მაგ. JavaScript პროექტი..."
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskSubject">საგანი</label>
+
+                            <select id="taskSubject" required>
+                                <option value="">აირჩიე საგანი</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="HTML/CSS">HTML / CSS</option>
+                                <option value="Mathematics">მათემატიკა</option>
+                                <option value="English">ინგლისური</option>
+                                <option value="Other">სხვა</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskType">დავალების ტიპი</label>
+
+                            <select id="taskType">
+                                <option value="normal">ჩვეულებრივი</option>
+                                <option value="exam">გამოცდა</option>
+                                <option value="project">პროექტი</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskPriority">პრიორიტეტი</label>
+
+                            <select id="taskPriority">
+                                <option value="low">დაბალი</option>
+                                <option value="medium" selected>საშუალო</option>
+                                <option value="high">მაღალი</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">დედლაინი</label>
+
+                            <input
+                                type="date"
+                                id="taskDate"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        + დავალების დამატება
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- TASK LIST -->
+
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="subtitle">YOUR SCHEDULE</p>
+                        <h2>ჩემი დავალებები</h2>
+                    </div>
+
+                    <span id="taskCount" class="task-count">
+                        0 დავალება
+                    </span>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 მოძებნე დავალება..."
+                    >
+
+                    <select id="filterSubject">
+                        <option value="all">ყველა საგანი</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="HTML/CSS">HTML / CSS</option>
+                        <option value="Mathematics">მათემატიკა</option>
+                        <option value="English">ინგლისური</option>
+                        <option value="Other">სხვა</option>
+                    </select>
+
+                    <select id="filterStatus">
+                        <option value="all">ყველა სტატუსი</option>
+                        <option value="pending">შესასრულებელი</option>
+                        <option value="completed">შესრულებული</option>
+                    </select>
+
+                    <select id="sortTasks">
+                        <option value="default">ჩვეულებრივი დალაგება</option>
+                        <option value="priority">პრიორიტეტი</option>
+                        <option value="date">თარიღი</option>
+                        <option value="alphabet">ანბანი</option>
+                    </select>
+
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+                <div id="emptyMessage" class="empty-message">
+                    <span>🎯</span>
+                    <h3>დავალებები არ მოიძებნა!</h3>
+                    <p>დაამატე შენი პირველი დავალება.</p>
+                </div>
+
+            </section>
+
+            <!-- ASYNC DATA -->
+
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="subtitle">ASYNC JAVASCRIPT</p>
+                        <h2>სატესტო დავალებები</h2>
+                    </div>
+
+                    <span class="heading-icon">🌐</span>
+                </div>
+
+                <p class="welcome-text async-description">
+                    წამოიღე სატესტო დავალებები გარე API-დან.
+                </p>
+
+                <button id="loadTasksButton" class="add-button">
+                    ↓ დავალებების ჩატვირთვა
+                </button>
+
+                <p id="loadingMessage" class="loading-message"></p>
+
+            </section>
+
+            <footer>
+                <p>Made with 💜 | StudyFlow © 2026</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <button id="topButton" class="top-button">
+        ↑
+    </button>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
